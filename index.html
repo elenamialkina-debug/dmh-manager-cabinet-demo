@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Интерактивная демонстрация кабинета руководителя на условных данных.">
+<title>Кабинет руководителя DMH · демоверсия</title>
+<style>@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&family=Unbounded:wght@400..800&display=swap");
+
+:root{--ink:#333;--dark:#262626;--purple:#8515f7;--pink:#efe5ff;--green:#92f350;--gray:#e6e6e6;--bg:#f4f4f2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Montserrat","Avenir Next",Arial,sans-serif}
+h1,h2,.num,.logo{font-family:"Unbounded","Avenir Next",Arial,sans-serif;letter-spacing:-.04em}h1,h2,p{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #6d12ce;outline-offset:3px}
+#top{background:var(--dark);color:white;border-bottom:4px solid var(--green);box-shadow:inset -17vw -4px 0 -3px var(--purple)}
+.top-inner{min-height:77px;max-width:1512px;margin:auto;padding:10px clamp(13px,3vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand strong,.brand small{display:block}.brand small{color:#d1d1d1}.logo{background:var(--green);color:#242424;font-size:22px;font-weight:900;padding:2px 8px;line-height:1.55}
+.controls,.switch{display:flex;gap:4px;align-items:center}.controls{gap:9px;flex-wrap:wrap}.switch{padding:3px;border:1px solid #626262}.switch button{border:0;background:none;color:white;padding:5px 8px;font-size:.81rem;font-weight:720;min-height:33px}.switch button.is-on{color:#252525;background:white}.switch.zone button.is-on{background:var(--green)}.top-set{border:1px solid #777;background:none;color:white;min-width:36px;min-height:36px}
+.shell{max-width:1512px;margin:auto;display:grid;grid-template-columns:212px minmax(0,1fr);gap:clamp(16px,2.4vw,36px);padding:26px clamp(13px,3vw,48px) 40px}aside{min-width:0}main{min-width:0}.hub{display:flex;align-items:center;gap:10px;padding:12px;background:white;border:1px solid var(--gray);margin-bottom:20px;line-height:1.35}.hub .emblem{background:var(--dark);color:var(--green);font-weight:850;font-size:.73rem;padding:10px 6px}.hub small,.muted{display:block;color:#575757;font-size:.82rem}.hub b{font-size:.89rem}nav{display:grid;gap:4px}nav a{display:flex;gap:9px;align-items:center;padding:9px;min-height:42px;text-decoration:none;border-left:3px solid transparent;font-size:.9rem;font-weight:710}nav a:hover{background:#e8e8e6}nav a[aria-current]{background:var(--pink);border-left-color:var(--purple);color:#49118a}nav i{font-style:normal;width:17px;text-align:center}.snap{margin-top:22px;width:100%;text-align:left;background:#eaeae6;border:1px solid #dededb;padding:9px;color:#333;font-size:.79rem}.snap b{display:block}.dot{display:inline-block;width:7px;height:7px;background:#4b8028;margin-right:6px}.snap small{font-size:.73rem}
+.hero,.heading{position:relative;overflow:hidden;background:var(--dark);color:white;padding:clamp(18px,3vw,36px)}.hero{min-height:217px;display:grid;align-content:center}.hero>div:first-child{position:relative;z-index:1}.hero h1{font-size:clamp(1.63rem,3.8vw,3rem);line-height:1.12;margin:11px 0 8px}.hero p{color:#e6e6e6;margin-bottom:17px;font-size:.92rem}.hero .date{font-size:.86rem;color:#efefef;font-weight:700}.hero .date b{color:var(--green)}.art{position:absolute;inset:0 0 0 auto;width:36%;background-image:linear-gradient(to right,#494949 1px,transparent 1px),linear-gradient(to bottom,#494949 1px,transparent 1px);background-size:23px 23px}.art span{position:absolute;inset:0}.art .purple{background:var(--purple);clip-path:polygon(78% 0,100% 0,100% 70%,27% 70%,27% 57%,36% 57%,36% 44%,46% 44%,46% 31%,57% 31%,57% 18%,67% 18%,67% 8%,78% 8%)}.art .green{background:var(--green);clip-path:polygon(100% 16%,100% 100%,32% 100%,32% 86%,42% 86%,42% 73%,52% 73%,52% 60%,62% 60%,62% 47%,72% 47%,72% 34%,82% 34%,82% 23%,92% 23%,92% 16%)}.art .dark{background:var(--ink);clip-path:polygon(100% 62%,100% 100%,73% 100%,73% 86%,82% 86%,82% 74%,92% 74%,92% 62%)}
+.btn,.tab{border:1px solid #aaa;color:var(--ink);background:white;min-height:39px;padding:6px 11px;font-size:.83rem;font-weight:750}.btn:hover,.tab:hover{background:#f1eeef}.btn.primary{background:var(--green);border-color:#6bc53b}.hero .btn,.heading .btn{color:white;background:#2b2b2b;border-color:#aaa}.quiet,.title-link{padding:0;border:0;background:none;text-align:left;color:#571299;font-size:.85rem;font-weight:750}.quiet:hover,.title-link:hover{text-decoration:underline}.title-link{color:var(--ink);overflow-wrap:anywhere;font-size:.91rem;line-height:1.35}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 18px}.kpi{background:white;border:1px solid var(--gray);padding:13px;min-height:98px;text-decoration:none;display:grid;align-content:space-between}.kpi:nth-child(1){background:var(--green);border-color:#81df43}.kpi:hover,.summary a:hover{border-color:var(--purple)}.kpi b{font-size:.83rem}.num{font-size:1.85rem;font-weight:850;line-height:1.15}.kpi i{float:right;font-style:normal;background:var(--pink);padding:1px 5px;color:#531298}
+.dashboard{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(245px,1fr);gap:14px;align-items:start}.stack{display:grid;gap:14px;min-width:0}.card{background:white;border:1px solid var(--gray);min-width:0}.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:13px 15px}.card h2{font-size:1rem;font-weight:800}.row{display:flex;align-items:center;gap:9px;padding:10px 13px;border-top:1px solid #ececea;min-width:0}.row>div{flex:1;min-width:0}.row input{flex:0 0 auto}.row .muted{margin-top:3px}.badge{display:inline-block;padding:3px 6px;font-size:.73rem;font-weight:760;background:#eee;color:#333;line-height:1.28}.badge.urgent{background:var(--pink);color:#571493}.badge.done{background:#e6fad9;color:#23560b}.badge.week{background:white;border:1px solid #888}.badge.later{background:#eee}.avatar,.suit,.cal{display:grid;place-items:center;min-width:30px;min-height:30px;background:var(--pink);color:#541294;font-size:.76rem;font-weight:850}.suit{font-size:1.04rem}.cal{background:#eee;color:#333;line-height:1.25;text-align:center;min-width:38px;min-height:39px;padding:2px}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.summary a{min-width:0;display:grid;align-content:start;gap:5px;padding:11px;text-decoration:none;font-size:.81rem}.summary .num{font-size:1.35rem}.meter{height:8px;background:#eaeaea;display:flex;margin:6px 0}.meter i{background:#73c73c}.meter i+i{background:var(--purple)}
+.heading{border-left:5px solid var(--green);display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.heading h1{font-size:clamp(1.4rem,3vw,2.23rem)}.heading p{color:#e1e1e1;font-size:.86rem}.tools{display:flex;flex-wrap:wrap;gap:7px;padding:10px;align-items:center}.tab[aria-pressed=true],.tab[aria-current=true]{background:var(--pink);color:#4d0e8e;border-color:#cba7ed}.checklabel{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700}input[type=checkbox]{width:17px;height:17px;accent-color:var(--purple)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0 14px 14px}.fields label{display:grid;gap:4px;font-size:.82rem;font-weight:700;min-width:0}.wide{grid-column:1/-1}.fields input,.fields select,.fields textarea,.form-control{width:100%;min-width:0;min-height:37px;border:1px solid #888;border-radius:0;color:#333;background:white;padding:6px}.empty,.notice{padding:12px 14px;font-size:.86rem;color:#555}.notice{background:var(--pink);border-left:4px solid var(--purple);color:#46127d;margin-bottom:12px}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;padding:8px;border-top:1px solid var(--gray);font-size:.83rem;overflow-wrap:anywhere}th{background:#f6f6f4;font-size:.77rem}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 13px 13px}.steps>div{padding:9px;background:#eee;border-top:3px solid #aaa}.steps>div.next{background:var(--pink);border-color:var(--purple)}.pulse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 13px 13px}.pulse>div{padding:7px;background:#eee}.pulse b{display:block;font-size:1.23rem}
+dialog{padding:0;color:#333;border:1px solid #333;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px)}dialog::backdrop{background:#17171b88}dialog.drawer{height:100dvh;max-height:100dvh;margin:0 0 0 auto}dialog header{background:#272727;color:white;border-top:4px solid var(--green);padding:12px;display:flex;justify-content:space-between;gap:8px;align-items:center}dialog h2{font-size:1rem}dialog .inside{padding:12px}dialog .inside p{margin-bottom:10px}dialog .fields{padding:0}dialog dl{display:grid;grid-template-columns:minmax(95px,.7fr) minmax(0,1.3fr);margin:0 0 10px;font-size:.88rem}dialog dt,dialog dd{border-bottom:1px solid var(--gray);margin:0;padding:6px 4px}dialog dd{font-weight:730}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.inside details,.offer details{border-top:1px solid var(--gray);padding:7px 0}.offer{padding:0 13px 10px}.inside summary,.offer summary{cursor:pointer;font-weight:750}.source-item{display:flex;justify-content:space-between;gap:9px;padding:8px 0;border-bottom:1px solid var(--gray);font-size:.85rem}.selection{margin:-10px 0 12px}.selection small{display:block;font-size:.77rem;font-weight:760}.sr{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px}.keyline{padding-bottom:8px}.compact{max-width:100%;font-size:.78rem}
+@media(max-width:1050px){.shell{grid-template-columns:175px minmax(0,1fr)}.dashboard{grid-template-columns:1fr}.dashboard>.stack+ .stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.shell{grid-template-columns:1fr;gap:12px;padding-top:10px}aside{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}.hub{padding:0;background:none;border:0;margin:0}.hub small{display:none}.hub .emblem{padding:6px}.selection{margin:0;grid-column:1/-1;grid-row:2}.snap{margin:0;width:auto;grid-column:2;grid-row:1;padding:5px 6px}.snap small{display:none}nav{display:flex;flex-wrap:wrap;grid-column:1/-1;gap:2px}nav a{min-height:32px;font-size:.76rem;gap:3px;padding:4px 5px}.brand small{display:none}}
+@media(max-width:560px){.top-inner{flex-wrap:wrap;min-height:0}.brand{width:100%}.controls{width:100%;justify-content:space-between;gap:4px}.switch button{padding:4px 5px;font-size:.73rem}.hero{min-height:188px}.art{opacity:.42}.kpis{grid-template-columns:1fr 1fr}.kpi{min-height:74px;padding:8px}.dashboard>.stack+ .stack,.summary{grid-template-columns:1fr}.heading{flex-direction:column;align-items:start}.steps{grid-template-columns:1fr}.pulse{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:1fr}table,tbody,tr,th,td{display:block;width:100%}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}tr{padding:8px;border-top:1px solid var(--gray)}td{border:0;padding:3px;display:grid;grid-template-columns:minmax(75px,.8fr) minmax(0,1.4fr);gap:7px}td:first-child{display:block}td:not(:first-child)::before{content:attr(data-label);font-weight:750;color:#565656}.row{padding-inline:7px}.row .muted{font-size:.74rem}}
+
+.auto-check{min-height:28px;min-width:20px;font-size:1.04rem;line-height:1;text-align:center}.auto-check:hover{background:#efe5ff}.controls button:focus-visible,.hero button:focus-visible,.heading button:focus-visible{outline-color:#92f350}</style>
+</head>
+<body>
+<header id="top"></header><div class="shell"><aside id="side"></aside><main id="content" tabindex="-1"></main></div><dialog id="modal" aria-labelledby="modal-title"></dialog><div class="sr" id="announcement" role="status"></div><noscript>Для просмотра включите JavaScript.</noscript>
+<script>
+(function runCabinet(test = false) {
+  const MSK = "Europe/Moscow", TOKYO = "Asia/Tokyo", BASE = "2026-12-10", START = "2026-11-23", DAY = 864e5;
+  const tabs = { home: ["Главная","▦"], tasks: ["Задачи","✓"], team: ["Команда","♧"], calendar: ["Календарь","▤"], review: ["Performance Review","☆"], adaptation: ["Адаптация","♣"], plan: ["План хаба","▥"] };
+  const topics = { review: ["Performance Review","♠"], adaptation: ["Адаптация","♣"], calendar: ["Календарь","♦"], people: ["Кадровые вопросы","♥"], plan: ["План хаба","♣"] };
+  const hubs = { dmh:["Digital Modernization Hub","DMH","Руководитель хаба"], fin:["Fin&Legal Hub","FLH","Руководитель Fin&Legal Hub"], hr:["HR Hub","HR","Руководитель HR Hub"] };
+  const sourceNames = { org:"Bouncer", cf:"Confluence", cal:"Google Календарь" };
+  const ruleNames = { pr:"Карточка Performance Review", rsvp:"Ответ на приглашение", adapt:"Замер адаптации", plan:"План Q1 для uCEO" };
+  const responses = { pending:"Нет ответа", yes:"Принято", no:"Отклонено" };
+  const planStates = ["Запланировано","В работе","Выполнено"];
+  const date = (value, zone = MSK) => new Intl.DateTimeFormat("en-CA", { timeZone:zone, year:"numeric", month:"2-digit", day:"2-digit" }).format(value);
+  const hh = (value, zone = MSK) => new Intl.DateTimeFormat("ru-RU", { timeZone:zone, hour:"2-digit", minute:"2-digit" }).format(value);
+  const timestamp = (day, time = "00:00") => Date.parse(day + "T" + time + ":00+03:00");
+  const add = (day, n) => new Date(Date.parse(day + "T12:00Z") + n * DAY).toISOString().slice(0,10);
+  const dow = day => new Date(day + "T12:00Z").getUTCDay();
+  const nextWorkday = day => add(day, dow(day) === 5 ? 3 : dow(day) === 6 ? 2 : 1);
+  const fmt = (day, month = "long") => new Intl.DateTimeFormat("ru-RU",{day:"numeric",month,timeZone:"UTC"}).format(new Date(day + "T12:00Z"));
+  const monday = day => add(day,-((dow(day)+6)%7));
+  const monthLimit = day => {
+    const [y,m,d] = day.split("-").map(Number);
+    return new Date(Date.UTC(y,m+2,Math.min(d,new Date(Date.UTC(y,m+3,0)).getUTCDate()))).toISOString().slice(0,10);
+  };
+  const people = [["Пример-01","Сотрудник 01","Должность 1","Город 1","Подразделение 1","02-04","done"],["Пример-02","Сотрудник 02","Должность 2","Город 2","Подразделение 1","12-16","scheduled"],["Пример-03","Сотрудник 03","Должность 3","Город 3","Подразделение 1","01-15","done"],["Пример-04","Сотрудник 04","Должность 1","Город 4","Подразделение 1","03-02","pending"],["Пример-05","Сотрудник 05","Должность 2","Город 1","Подразделение 2","08-24","done"],["Пример-06","Сотрудник 06","Должность 3","Город 2","Подразделение 2","12-29","scheduled"],["Пример-07","Сотрудник 07","Должность 1","Город 3","Подразделение 2","05-17","done"],["Пример-08","Сотрудник 08","Должность 2","Город 4","Подразделение 2","06-06","pending"],["Пример-09","Сотрудник 09","Должность 3","Город 1","Подразделение 2","02-11","adapt"],["Пример-10","Сотрудник 10","Должность 1","Город 2","Подразделение 3","04-15","done"],["Пример-11","Сотрудник 11","Должность 2","Город 3","Подразделение 3","09-16","scheduled"],["Пример-12","Сотрудник 12","Должность 3","Город 4","Подразделение 3","01-28","leave"],["Пример-13","Сотрудник 13","Должность 1","Город 1","Подразделение 3","10-06","pending"],["Пример-14","Сотрудник 14","Должность 2","Город 2","Подразделение 4","05-09","done"],["Пример-15","Сотрудник 15","Должность 3","Город 3","Подразделение 4","02-09","scheduled"],["Пример-16","Сотрудник 16","Должность 1","Город 4","Подразделение 4","11-03","done"],["Пример-17","Сотрудник 17","Должность 2","Город 1","Подразделение 4","04-24","scheduled"]].map(([nick,name,job,city,team,birthday,pr])=>({nick,name,job,city,team,birthday,pr}));
+  const persons = Object.fromEntries(people.map(p=>[p.nick,p]));
+  const leaves = [{ nick:"Пример-03", from:"2026-12-08", to:"2026-12-13", title:"Отпуск" }, { nick:"Пример-12", from:"2026-11-16",to:"2027-01-10",title:"Длительный отпуск" }];
+  const prEvents = [
+    ["Пример-02","2026-12-11","09:00","pending",true,false],
+    ["Пример-06","2026-12-14","08:00","yes",true,false],
+    ["Пример-11","2026-12-15","09:30","pending",true,true],
+    ["Пример-15","2026-12-18","10:00","yes",false,true],
+    ["Пример-17","2026-12-22","09:00","yes",true,false],
+  ].map(([nick,day,time,response,lead,filled])=>({ id:"pr-"+nick,nick,at:timestamp(day,time),response,lead,filled,type:"review",title:"Performance Review · "+nick,host:lead?"Руководитель хаба":"Руководитель подразделения" }));
+  const checkpoints = [["2026-12-23","Первый месяц"],["2027-01-22","Второй месяц"],["2027-02-19","Итоговый замер"]]
+    .map(([day,title],i)=>({id:"adapt-"+(i+1),nick:"Пример-09",at:timestamp(day,"09:00"),title,type:"adaptation",lead:true,response:"yes",filled:false,host:"HR-партнёр"}));
+  const initialPlan = [
+    ["q1-1","Согласовать состав проектов на Q1","Руководитель хаба","2027-01-29","В работе",true],
+    ["q1-2","Обновить матрицу ответственности","Руководитель подразделения","2027-02-12","Запланировано",false],
+    ["q1-3","Утвердить план развития руководителей","Руководитель хаба","2027-02-26","Запланировано",true],
+    ["q1-4","Собрать исходные показатели для HR-review","HR-партнёр","2027-01-22","Выполнено",false],
+  ].map(([id,title,owner,day,status,lead])=>({id,title,owner,day,status,lead}));
+  const initialGoals = [
+    ["Устойчивость процессов","Доля процессов с закреплёнными ответственными","100%"],
+    ["Развитие руководителей","Доля руководителей с планом развития","100%"],
+    ["Качество адаптации","Доля замеров, проведённых в срок","≥ 90%"],
+    ["Вовлечённость команды","Индекс вовлечённости","≥ 80%"],
+    ["Сохранение экспертизы","Годовая текучесть","≤ 12%"],
+  ];
+  const initialPulse = [["Численность","17","Декабрь 2026"],["Текучесть","6%","2026 год"],["eNPS","+52","IV квартал 2026"],["mNPS","+61","IV квартал 2026"],["Вовлечённость","82%","IV квартал 2026"],["Happy Index","7,8 / 10","IV квартал 2026"]];
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const start = () => ({
+    role:"manager", hub:"dmh", zone:"msk", day:BASE, assigned:{dmh:true,fin:true,hr:true}, rules:{pr:true,rsvp:true,adapt:true,plan:true},
+    sources:Object.fromEntries(Object.keys(sourceNames).map(key=>[key,{ enabled:true,last:timestamp(BASE,"14:30") }])),
+    auto:{}, overrides:{}, added:[], journal:[],
+    plan:{dmh:copy(initialPlan),fin:[],hr:[]}, goals:{dmh:copy(initialGoals),fin:[],hr:[]}, pulse:{dmh:copy(initialPulse),fin:[],hr:[]},
+    manual:{ dmh:[
+      ["manual1","Согласовать список встреч Performance Review","Подтвердите встречи руководителей подразделений.","review","2026-12-10","18:00"],
+      ["manual2","Согласовать замещение на период отпусков","Проверьте, кто подхватит текущие задачи до возвращения коллег.","people","2026-12-16","18:00"],
+      ["manual3","Подтвердить участников квартального HR-review","Сверьте список участников на стороне хаба.","plan","2026-12-08","12:00"],
+    ].map(([id,title,details,topic,day,time])=>({id,title,details,topic,due:timestamp(day,time),author:"HR-партнёр",created:timestamp("2026-12-04","10:00"),status:"open"})), fin:[],hr:[] },
+  });
+  const storage = "dmh-demo-2026-v2";
+  let state = start(), persistent = true, hostStorage = false;
+  if (!test) {
+    try { const saved = localStorage.getItem(storage); if (saved) state = JSON.parse(saved); }
+    catch {
+      const host = window.openai;
+      hostStorage = typeof host?.setWidgetState === "function";
+      persistent = hostStorage;
+      if (hostStorage && host.widgetState?.cabinet?.sources) state = host.widgetState.cabinet;
+    }
+  }
+  const accessible = () => state.role === "manager" ? ["dmh"] : Object.keys(hubs).filter(key=>state.role==="admin"||state.assigned[key]);
+  const key = () => accessible().includes(state.hub) ? state.hub : accessible()[0];
+  const hub = () => hubs[key()] || hubs.dmh;
+  const localZone = () => key()==="dmh" ? TOKYO : MSK;
+  const zone = () => state.zone==="local" ? localZone() : MSK;
+  const zoneLabel = () => zone()===TOKYO ? "Токио" : "МСК";
+  const now = () => timestamp(state.day,"14:30");
+  const when = (value,tz=zone()) => fmt(date(value,tz),"short")+", "+hh(value,tz)+" "+(tz===TOKYO?"Токио":"МСК");
+  const events = (id=key()) => id!=="dmh" ? [] : [...prEvents,...checkpoints,...state.added]
+    .map(event=>({...event,...state.overrides[event.id]})).sort((a,b)=>a.at-b.at);
+  const absences = () => key()!=="dmh" ? [] : leaves.filter(l=>l.from<=state.day&&l.to>=state.day);
+  function sync() {
+    function apply(id, rule, hubId, task, create, status, sources) {
+      if (!state.rules[rule] || sources.some(source=>!state.sources[source].enabled)) return;
+      const previous = state.auto[id];
+      if (!previous && (!create || status!=="open")) return;
+      if (previous?.status==="missed") return;
+      state.auto[id] = {...task,id,rule,hub:hubId,status,created:previous?.created??now()};
+    }
+    for (const event of events("dmh")) {
+      const day=date(event.at), future=event.at>now();
+      if (event.type==="review"&&event.lead) {
+        apply("pr:"+event.id,"pr","dmh",{title:"Заполнить карточку PR · "+event.nick,topic:"review",due:timestamp(add(day,dow(day)===1?-3:-1),"12:00"),event:event.id},
+          future&&state.day>=add(day,-7),event.filled?"done":future?"open":"missed",["cal","cf"]);
+      }
+      if (event.lead) {
+        const existing=state.auto["rsvp:"+event.id], created=existing?.created??now();
+        apply("rsvp:"+event.id,"rsvp","dmh",{title:"Ответить на приглашение · "+event.nick,topic:"calendar",due:timestamp(nextWorkday(date(created)),hh(created)),event:event.id},
+          event.response==="pending"&&future&&day<=add(state.day,14),event.response!=="pending"?"done":future?"open":"missed",["cal"]);
+      }
+      if (event.type==="adaptation") {
+        apply("adapt:"+event.id,"adapt","dmh",{title:"Дать обратную связь к замеру · "+event.nick,topic:"adaptation",due:timestamp(add(day,-1),"12:00"),event:event.id},
+          future&&state.day>=add(day,-5),event.filled?"done":future?"open":"missed",["cal","cf"]);
+      }
+    }
+    for (const hubId of Object.keys(hubs)) {
+      for (const item of state.plan[hubId]) {
+        const id="plan:"+hubId+":"+item.id;
+        if (!item.lead) { delete state.auto[id]; continue; }
+        apply(id,"plan",hubId,{title:item.title,topic:"plan",due:timestamp(item.day,"23:59")},true,item.status==="Выполнено"?"done":"open",[]);
+      }
+    }
+  }
+  const tasks = () => [...(state.manual[key()]||[]),...Object.values(state.auto).filter(t=>t.hub===key()&&state.rules[t.rule])].sort((a,b)=>a.due-b.due);
+  function setDay(day) {
+    if (!/^\d{4}-\d\d-\d\d$/.test(day)||day<BASE||day>"2027-03-31") return;
+    if (day<state.day) for (const task of Object.values(state.auto)) {
+      if (date(task.created)>day) delete state.auto[task.id];
+      else if (task.status==="missed") task.status="open";
+    }
+    state.day=day;
+    for (const item of Object.values(state.sources)) if (item.enabled) item.last=now();
+    sync();
+  }
+  const urgency = t => {
+    const day = date(t.due);
+    if (day<state.day) return ["late","Срок прошёл","urgent"];
+    if (day===state.day) return ["soon","Сегодня","urgent"];
+    if (day===add(state.day,1)) return ["soon","Завтра","urgent"];
+    if (day<=add(state.day,7)) return ["week","На неделе","week"];
+    return ["later","Позже","later"];
+  };
+  const prStatus = person => {
+    const event=events().find(item=>item.type==="review"&&item.nick===person.nick);
+    return event ? (event.at<=now()?"done":"scheduled") : person.pr;
+  };
+  const prLabels = {done:["Проведено","done"],scheduled:["Назначено","urgent"],pending:["Не назначено","week"],adapt:["Адаптация","later"],leave:["Длительный отпуск","later"]};
+  function dayEvents() {
+    const filtered=events().filter(event=>event.at>now()).map(event=>({...event,day:date(event.at)}));
+    if (key()==="dmh") {
+      leaves.forEach(item=>filtered.push({day:add(item.to,1),nick:item.nick,title:"Выход из отпуска · "+item.nick,type:"absence"}));
+      for(const p of people) for(const year of [Number(state.day.slice(0,4)),Number(state.day.slice(0,4))+1]) {
+        filtered.push({day:year+"-"+p.birthday,nick:p.nick,title:"День рождения · "+p.nick,type:"birthday"});
+      }
+    }
+    return filtered.filter(e=>e.day>=state.day&&e.day<=monthLimit(state.day)).sort((a,b)=>a.day.localeCompare(b.day)||(a.at||0)-(b.at||0));
+  }
+  if (test) return {state,people,events,sync,tasks,setDay,when,timestamp,urgency,date,dayEvents,prStatus};
+
+  const $=selector=>document.querySelector(selector);
+  const top=$("#top"), side=$("#side"), main=$("#content"), modal=$("#modal"), announcement=$("#announcement");
+  const x = value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const attr = (action, value="")=>`data-action="${x(action)}" data-value="${x(value)}"`;
+  const btn = (label, action, value="", css="btn")=>`<button type="button" class="${css}" ${attr(action,value)}>${x(label)}</button>`;
+  const link = (label, path)=>`<a class="quiet" href="#${path}">${x(label)}</a>`;
+  const badge = (text,tone="")=>`<span class="badge ${tone}">${x(text)}</span>`;
+  const muted = text=>`<span class="muted">${x(text)}</span>`;
+  const panel = (title,body,more="")=>`<section class="card"><div class="card-head"><h2>${x(title)}</h2>${more}</div>${body}</section>`;
+  const empty = text=>`<div class="empty">${x(text)}</div>`;
+  const opts = (entries,value)=>entries.map(([key,label])=>`<option value="${x(key)}"${value===key?" selected":""}>${x(label)}</option>`).join("");
+  const checks = checked=>checked?" checked":"";
+  const active = yes=>yes?' aria-current="true"':"";
+  const hr = ()=>state.role==="hr";
+  const master = ()=>state.role==="manager";
+  const route=()=>{ const [id,query]=location.hash.slice(1).split("?"); return [Object.hasOwn(tabs,id)?id:"home",query]; };
+  const row = (main, pad="", end="")=>`<div class="row">${pad}<div>${main}</div>${end}</div>`;
+  const avatar = nick=>`<span class="avatar" aria-hidden="true">${x(nick.slice(0,2).toUpperCase())}</span>`;
+  const pName = nick=>persons[nick].name+" "+nick;
+  const request = part => part?.focus({preventScroll:true});
+  const table = (labels,rows)=>`<table aria-label="${x(labels.join(", "))}"><thead><tr>${labels.map(h=>`<th scope="col">${x(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>`<td data-label="${x(labels[i])}">${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const progress = (done,planned,total)=>`<div class="meter" role="img" aria-label="Проведено ${done} из ${total}"><i style="width:${total?done*100/total:0}%"></i><i style="width:${total?planned*100/total:0}%"></i></div>`;
+  const header = (title,desc,action="")=>`<section class="heading"><div><h1>${x(title)}</h1><p>${x(desc)}</p></div>${action}</section>`;
+  const segment = (name, action, values, selected, cls="")=>`<div class="switch ${cls}" role="group" aria-label="${name}">${values.map(([id,text])=>`<button class="${selected===id?"is-on":""}" type="button" ${attr(action,id)} aria-pressed="${selected===id}">${x(text)}</button>`).join("")}</div>`;
+  const safe = value=>{try {const u=new URL(value);return ["http:","https:"].includes(u.protocol)&&!u.username&&!u.password?u.href:"";}catch{return "";}};
+  let topic="all", showDone=false, showMissed=false, reopen=null, draft=null;
+  function refreshNotice(text) { announcement.textContent=text; }
+  function save() {
+    try {
+      if (hostStorage) window.openai.setWidgetState({ cabinet: state });
+      else localStorage.setItem(storage, JSON.stringify(state));
+    } catch { persistent = false; }
+  }
+  function update(text="") { sync();save();render(true);if(text)refreshNotice(text); }
+  const uid=()=> globalThis.crypto?.randomUUID?.()||"id-"+Date.now()+Math.random().toString(36).slice(2);
+  function log(what,task) {
+    const previousYear = new Date();
+    previousYear.setUTCFullYear(previousYear.getUTCFullYear()-1);
+    state.journal=[{what,title:task.title,at:Date.now(),hub:key(),by:hr()?"HR-партнёр":hub()[2]},...state.journal.filter(entry=>entry.at>=+previousYear)];
+  }
+  function render(preserve=false) {
+    const focused=document.activeElement;
+    const id=focused?.id;
+    const activeAction=focused?.dataset?.action;
+    const value=focused?.dataset?.value;
+    const form=$("#task-create");
+    if (preserve&&form) draft=Object.fromEntries(new FormData(form));
+    const [page]=route();
+    top.innerHTML=`<div class="top-inner"><a href="#home" class="brand"><b class="logo">PPG.</b><div><strong>Кабинет руководителя</strong><small>${x(hub()[0])}</small></div></a><div class="controls">
+    ${segment("Режим кабинета","role",[["manager","Руководитель"],["hr","HR-партнёр"],...(state.role==="admin"?[["admin","HR Core"]]:[])],state.role)}
+    ${segment("Часовой пояс","zone",[["msk","МСК"],["local",localZone()===TOKYO?"Токио":"Местное"]],state.zone,"zone")}
+    <button class="top-set" type="button" aria-label="Настройки демонстрации" ${attr("settings")}>⚙</button></div></div>`;
+    side.innerHTML=`<div class="hub"><span class="emblem">${x(hub()[1])}</span><div><b>${x(hub()[0])}</b><small>${x(hub()[2])}</small></div></div>
+    ${!master()&&accessible().length?`<label class="selection"><small>Открыт кабинет</small><select class="form-control" id="hub-select">${opts(accessible().map(id=>[id,hubs[id][0]]),key())}</select></label>`:""}
+    <nav aria-label="Разделы кабинета">${Object.entries(tabs).map(([id,[label,symbol]])=>`<a href="#${id}"${page===id?' aria-current="page"':""}><i aria-hidden="true">${symbol}</i>${label}</a>`).join("")}</nav>
+    <button type="button" class="snap" ${attr("settings")}><b><span class="dot"></span>Демоданные</b><small>Срез на ${x(when(Math.min(...Object.values(state.sources).map(s=>s.last)),MSK))}</small></button>`;
+    const warnings=Object.entries(state.sources).filter(([,v])=>!v.enabled).map(([k,v])=>`<div class="notice">${x(sourceNames[k])} временно недоступен. Данные на ${x(when(v.last,MSK))}.</div>`).join("");
+    const views={home,tasks:taskScreen,team,calendar,review,adaptation,plan};
+    main.innerHTML=warnings+(persistent?"":'<div class="notice">Браузер ограничил сохранение. Изменения действуют до закрытия страницы.</div>')+
+      (key()?views[page]():panel("Нет закреплённых хабов",empty("Назначения можно изменить в режиме администратора.")));
+    if (draft && $("#task-create")) for(const [field,value] of Object.entries(draft)) if ($("#task-create").elements[field]) $("#task-create").elements[field].value=value;
+    if (preserve&&!modal.open) request(id?document.getElementById(id):activeAction?[...document.querySelectorAll("[data-action]")].find(b=>b.dataset.action===activeAction&&b.dataset.value===value):null);
+  }
+  function personStatus(person) {
+    const absent=absences().find(item=>item.nick===person.nick);
+    return absent?[absent.title+" до "+fmt(absent.to),"urgent"]:person.pr==="adapt"&&state.day<=date(checkpoints.at(-1).at)?["Адаптация","done"]:["Работает","later"];
+  }
+  const taskBadge = t=>t.status==="done"?badge("Выполнена","done"):t.status==="missed"?badge("Не выполнена в срок","urgent"):badge(...urgency(t).slice(1));
+  function taskCheck(t) {
+    if(!["open","done"].includes(t.status))return "";
+    const done=t.status==="done";
+    if(!t.author)return `<button type="button" class="quiet auto-check" ${attr("task-source",t.id)} aria-label="${x("Открыть источник задачи: "+t.title)}">${done?"✓":"□"}</button>`;
+    return `<input type="checkbox" aria-label="${x((done?"Вернуть в работу: ":"Отметить выполненной: ")+t.title)}" data-complete="${x(t.id)}"${checks(done)}${master()?"":" disabled"}>`;
+  }
+  function eventLine(e,full=false) {
+    const day=e.at?date(e.at,zone()):e.day;
+    return row(btn(e.title,e.at?"event":"person",e.at?e.id:e.nick,"title-link")+
+      muted(full&&e.host?"Проводит "+e.host:e.type==="review"?"Встреча":e.type==="adaptation"?"Замер адаптации":e.type==="absence"?"Окончание отсутствия":"День рождения"),
+      `<span class="cal">${x(fmt(day,"short"))}</span>`,e.at?`<div style="flex:0 0 auto;text-align:right"><b>${x(hh(e.at,zone()))}</b>${full?`<br>${badge(responses[e.response],e.response==="pending"?"urgent":e.response==="yes"?"done":"")}`:""}</div>`:"");
+  }
+  function reviewCount() {
+    const group={done:0,scheduled:0,pending:0};
+    for(const p of key()==="dmh"?people:[]) {const status=prStatus(p);if(status in group)group[status]++;}
+    return group;
+  }
+  function home() {
+    const open=tasks().filter(t=>t.status==="open");
+    const upcoming=events().filter(e=>e.type==="review"&&e.lead&&e.at>now());
+    const abs=absences(), check=events().find(e=>e.type==="adaptation"&&e.at>now()), adapting=check?1:0;
+    const counts=reviewCount(), total=counts.done+counts.scheduled+counts.pending;
+    const q1=state.plan[key()], completed=q1.filter(item=>item.status==="Выполнено").length;
+    const contact=master()?"Написать HR-партнёру":"Написать руководителю";
+    const greeting=state.role==="admin"?"HR Core":"";
+    const line=new Intl.DateTimeFormat("ru-RU",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:MSK}).format(now());
+    const tiles=[[open.filter(t=>date(t.due)<=add(state.day,7)).length,"Задачи на 7 дней","tasks","✓"],[upcoming.length,"Встречи Performance Review","review","☆"],[adapting,"На адаптации","adaptation","♣"],[abs.length,"Отсутствуют сегодня","team?absent","▤"]];
+    const snapshots=[
+      ["review","Performance Review",counts.done+" из "+total,"Встречи проведены",progress(counts.done,0,total)],
+      ["adaptation","Адаптация",adapting?"Сотрудник 09":"0",check?"Ближайший замер "+fmt(date(check.at)):"Ближайших замеров нет",""],
+      ["plan","План Q1",completed+" из "+q1.length,"Пункты выполнены",progress(completed,0,q1.length)],
+    ];
+    return `<section class="hero"><div><div class="date">${x(line[0].toUpperCase()+line.slice(1))} · ${hh(now())} МСК${localZone()===TOKYO?` · <b>${hh(now(),TOKYO)}</b> Токио`:""}</div>
+    <h1>${greeting?x(greeting)+", добрый день!":"Добрый день!"}</h1><p>${master()?"Задачи, встречи и команда хаба":"Кабинет руководителя · "+x(hub()[2])}</p>${btn(contact,"contact")}</div>
+    <div class="art" aria-hidden="true"><span class="purple"></span><span class="green"></span><span class="dark"></span></div></section>
+    <div class="kpis">${tiles.map(([n,label,id,symbol])=>`<a class="kpi" href="#${id}"><span class="num">${n}<i aria-hidden="true">${symbol}</i></span><b>${label}</b></a>`).join("")}</div>
+    <div class="dashboard"><div class="stack">${panel("Ближайшие задачи",open.slice(0,5).map(t=>row(btn(t.title,"task",t.id,"title-link")+muted(topics[t.topic][0]+" · "+when(t.due)),taskCheck(t),taskBadge(t))).join("")||empty("Открытых задач нет."),link("Все задачи","tasks"))}
+    <div class="summary">${snapshots.map(([id,title,n,desc,p])=>`<a class="card" href="#${id}"><b>${title}</b><strong class="num">${n}</strong>${muted(desc)}${p}</a>`).join("")}</div></div>
+    <div class="stack">${panel("Отсутствуют сегодня",abs.map(a=>row(btn(pName(a.nick),"person",a.nick,"title-link")+muted(a.title),avatar(a.nick),badge("Выход "+fmt(add(a.to,1),"short")))).join("")||empty("Сегодня отсутствующих нет."),badge(abs.length))}
+    ${panel("Ближайшие события",dayEvents().filter(e=>e.day<=add(state.day,14)).map(e=>eventLine(e)).join("")||empty("На ближайшие две недели событий нет."),link("Календарь","calendar"))}</div></div>`;
+  }
+  function formTask(t={}) {
+    const time=t.due?date(t.due)+"T"+hh(t.due):state.day+"T18:00";
+    return `<form class="fields" id="${t.id?"task-edit":"task-create"}" data-form="task" data-id="${x(t.id)}">
+    <label class="wide">Что сделать<input name="title" maxlength="140" required placeholder="Название задачи" value="${x(t.title)}"></label>
+    <label class="wide">Подробности<textarea name="details" maxlength="400" rows="2">${x(t.details)}</textarea></label>
+    <label class="wide">Ссылка<input name="url" type="url" placeholder="https://" value="${x(t.url)}"></label>
+    <label>Срок в МСК<input name="due" type="datetime-local" value="${time}" required></label>
+    <label>Тема<select name="topic">${opts(Object.entries(topics).map(([k,v])=>[k,v[0]]),t.topic)}</select></label>
+    <div class="wide form-error" role="alert"></div><div class="wide"><button class="btn primary" type="submit">${t.id?"Сохранить задачу":"Поставить задачу"}</button></div></form>`;
+  }
+  function taskSource(t) {
+    const url=safe(t.url);
+    return url?`<a class="quiet" href="${x(url)}" target="_blank" rel="noopener noreferrer">Открыть</a>`:
+      t.rule?btn("Открыть","task-source",t.id,"quiet"):"";
+  }
+  function taskScreen() {
+    const groups=[["late","Срок прошёл"],["soon","Сегодня и завтра"],["week","Ближайшие 7 дней"],["later","Позже"],...(showDone?[["done","Выполнено"]]:[]),...(showMissed&&hr()?[["missed","Не выполнены в срок"]]:[])];
+    const visible=tasks().filter(t=>topic==="all"||t.topic===topic);
+    const columns=groups.map(([group,title])=>{
+      const list=visible.filter(t=>(t.status==="open"?urgency(t)[0]:t.status)===group);
+      if(!list.length)return "";
+      return panel(title,list.map(t=>{
+        const event=events().find(e=>e.id===t.event);
+        const info=t.author?"HR-партнёр":t.rule==="rsvp"?"Google Календарь":t.rule==="plan"?"План хаба":"Confluence";
+        const manage=hr()&&t.author?btn("Изменить","edit-task",t.id,"quiet")+btn("Снять","remove-task",t.id,"quiet"):"";
+        return row(`<b>${x(t.title)}</b> ${t.author?badge("HR"):""}${t.details?muted(t.details):""}${muted("Срок · "+when(t.due))}
+          ${event?muted("Встреча · "+when(event.at)):""}${muted("Источник · "+info)}<div class="actions">${taskSource(t)}${manage}</div>`,
+        taskCheck(t)+`<span class="suit" aria-label="${x(topics[t.topic][0])}">${topics[t.topic][1]}</span>`,taskBadge(t));
+      }).join(""),badge(list.length));
+    }).join("");
+    return header("Задачи","Сроки и срочность рассчитываются по московской дате")+
+      `<div class="stack">${hr()?panel("Новая задача руководителю",formTask()):""}<section class="card tools" aria-label="Фильтры задач">${
+        [["all","Все темы"],...Object.entries(topics).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button type="button" class="tab" aria-pressed="${topic===k}" ${attr("filter",k)}>${x(v)}</button>`).join("")
+      }<label class="checklabel"><input type="checkbox" id="completed"${checks(showDone)}>Показать выполненные</label>${hr()?`<label class="checklabel"><input type="checkbox" id="missed"${checks(showMissed)}>Не выполнены в срок</label>`:""}</section>${columns||panel("Задачи",empty("Задач с такими фильтрами нет."))}</div>`;
+  }
+  function team() {
+    const filter=route()[1]==="absent";
+    const available=key()==="dmh"?people:[];
+    const departments=[...new Set(available.map(p=>p.team))];
+    const filtered=filter?available.filter(p=>absences().some(a=>a.nick===p.nick)):available;
+    const personRow=p=>[btn(p.nick+" · "+p.name,"person",p.nick,"title-link"),x(p.job),x(p.city),badge(...personStatus(p)),badge(...prLabels[prStatus(p)])];
+    return header("Команда",available.length+" сотрудников · "+departments.length+" подразделения",btn("Оргструктура в Miro","source","org"))+
+      `<div class="stack"><div class="card tools"><a class="tab" href="#team"${active(!filter)}>Вся команда</a><a class="tab" href="#team?absent"${active(filter)}>Отсутствуют сегодня</a></div>${
+        departments.map(dept=>{const rows=filtered.filter(p=>p.team===dept);return rows.length?panel(dept,table(["Ник и имя","Должность","Город","Статус","Performance Review"],rows.map(personRow)),badge(rows.length)):"";}).join("")||panel("Состав команды",empty(filter?"Сегодня отсутствующих нет.":"Состав команды пока не загружен."))
+      }</div>`;
+  }
+  function calendar() {
+    const weeks=new Map();
+    for(const e of dayEvents()){const w=monday(e.at?date(e.at,zone()):e.day);if(!weeks.has(w))weeks.set(w,[]);weeks.get(w).push(e);}
+    return header("Календарь",fmt(state.day)+" – "+fmt(monthLimit(state.day))+" · "+zoneLabel())+`<div class="stack">${[...weeks].map(([w,items])=>panel(fmt(w)+" – "+fmt(add(w,6)),items.map(e=>eventLine(e,true)).join(""))).join("")||panel("События",empty("На ближайшие три месяца событий нет."))}</div>`;
+  }
+  function review() {
+    const stats=reviewCount(), total=stats.done+stats.scheduled+stats.pending, available=key()==="dmh"?people:[];
+    const scheduled=events().filter(e=>e.type==="review"), invites=scheduled.filter(e=>e.lead&&e.response==="pending"&&e.at>now());
+    const rows=available.filter(p=>Object.hasOwn(stats,prStatus(p))).sort((a,b)=>["scheduled","pending","done"].indexOf(prStatus(a))-["scheduled","pending","done"].indexOf(prStatus(b))).map(p=>{
+      const event=scheduled.find(e=>e.nick===p.nick);
+      return [btn(pName(p.nick),"person",p.nick,"title-link")+`<div>${badge(...prLabels[prStatus(p)])}</div>`,
+        event?btn(when(event.at),"event",event.id,"quiet"):muted(prStatus(p)==="done"?"Встреча проведена":"Дата не назначена"),
+        x(event?.host||"·"),event?badge(responses[event.response],event.response==="pending"?"urgent":event.response==="yes"?"done":"later"):muted("·"),btn("Карточка PR",event?"card":"source",event?.id||("pr:"+p.nick),"quiet")];
+    });
+    return header("Performance Review","Годовая волна 2026",btn("Как подготовиться к встрече","source","guide"))+`<div class="stack">${
+      panel("Прогресс волны",`<div style="padding:0 13px 10px">${progress(stats.done,stats.scheduled,total)}<div class="pulse" style="padding:0">
+      ${[["Проведено",stats.done],["Назначено",stats.scheduled],["Не назначено",stats.pending]].map(([label,n])=>`<div><b>${n}</b>${label}</div>`).join("")}</div></div>`)
+    }${panel("Приглашения без ответа",invites.map(e=>eventLine(e,true)).join("")||empty("Приглашений без ответа нет."),badge(invites.length,"urgent"))}
+    ${panel("Сотрудники в волне",rows.length?table(["Сотрудник","Встреча","Проводит","Ответ","Источник"],rows):empty("Данные волны пока не загружены."))}
+    ${panel("Не входят в волну",available.filter(p=>["adapt","leave"].includes(p.pr)).map(p=>row(btn(pName(p.nick),"person",p.nick,"title-link"),avatar(p.nick),badge(...prLabels[p.pr]))).join("")||empty("Сотрудников вне волны нет."))}</div>`;
+  }
+  function adaptation() {
+    const title=header("Адаптация","Испытательный срок, замеры и задачи из оффера");
+    const list=events().filter(e=>e.type==="adaptation");
+    if(!list.length)return title+panel("Новички",empty("Сотрудников на адаптации нет."));
+    const nearest=list.find(e=>e.at>now()), days=Math.round((Date.parse(date(list.at(-1).at))-Date.parse(START))/DAY)+1;
+    const elapsed=Math.max(0,Math.min(days,Math.round((Date.parse(state.day)-Date.parse(START))/DAY)+1));
+    const offer=[
+      ["Подготовить рабочее окружение",[["Получить доступы к проектам",2,true],["Настроить окружение и пройти вводную встречу",7,true]]],
+      ["Выполнить первую задачу в проекте",[["Согласовать задачу с руководителем",14,true],["Подготовить решение и получить обратную связь",28,false]]],
+      ["Взять задачу полного цикла",[["Согласовать план реализации",42,false],["Подвести итоги испытательного срока",84,false]]],
+    ];
+    return title+`<div class="stack">${panel("Сотрудник 09",row(muted("Дата выхода · "+fmt(START)+" 2026"),avatar("Пример-09"),badge(elapsed+"-й день из "+days,"done")),btn("Карточка адаптации","source","adaptation","quiet"))}
+    ${panel("Замеры испытательного срока",`<div class="steps">${list.map(e=>`<div class="${e===nearest?"next":""}">${btn(e.title,"event",e.id,"title-link")}${muted(when(e.at))}${e===nearest?badge("Ближайший","urgent"):e.at<=now()?badge("Завершён","done"):""}</div>`).join("")}</div>`)}
+    ${panel("Задачи из оффера",`<div class="offer">${offer.map(([name,steps],i)=>`<details${i===1?" open":""}><summary>${name}</summary>${steps.map(([task,offset,done])=>row(x(task),"",badge((done?"✓ ":"До ")+fmt(add(START,offset)),done?"done":"later"))).join("")}</details>`).join("")}</div>`)}</div>`;
+  }
+  function plan() {
+    const data=state.plan[key()], goals=state.goals[key()], pulse=state.pulse[key()];
+    const rows=data.map(t=>[x(t.title)+(hr()?`<div>${btn("Изменить","plan-edit",t.id,"quiet")}</div>`:""),x(t.owner),x(fmt(t.day)),hr()?`<select class="form-control compact" aria-label="Статус ${x(t.title)}" data-plan-status="${x(t.id)}">${opts(planStates.map(x=>[x,x]),t.status)}</select>`:badge(t.status,t.status==="Выполнено"?"done":t.status==="В работе"?"urgent":"later")]);
+    return header("План хаба","Q1 2027 · Приоритеты года и показатели команды")+`<div class="stack">${panel("План Q1",rows.length?table(["Пункт плана","Ответственный","Срок","Статус"],rows):empty("План пока не заполнен."),hr()?btn("Добавить пункт","plan-edit","","btn primary"):"")}
+    ${panel("Приоритеты года",goals.map(([title,metric,target])=>row(`<b>${x(title)}</b>${muted(metric)}`,"",badge(target))).join("")||empty("Приоритеты пока не внесены."),hr()?btn("Редактировать","metrics","goals","quiet"):"")}
+    ${panel("Пульс хаба",pulse.length?`<div class="pulse">${pulse.map(([title,value,period])=>`<div>${x(title)}<b>${x(value||"·")}</b>${muted(period)}</div>`).join("")}</div>`:empty("Показатели пока не внесены."),hr()?btn("Редактировать","metrics","pulse","quiet"):"")}</div>`;
+  }
+
+  function show(title,html,drawer=false) {
+    if(!modal.open)reopen=document.activeElement;
+    modal.classList.toggle("drawer",drawer);
+    modal.innerHTML=`<header><h2 id="modal-title">${x(title)}</h2><button class="top-set" type="button" aria-label="Закрыть" ${attr("close")}>×</button></header><div class="inside">${html}</div>`;
+    if(!modal.open)modal.showModal();else request(modal.querySelector("button"));
+  }
+  const facts = list=>`<dl>${list.map(([name,value])=>`<dt>${x(name)}</dt><dd>${x(value)}</dd>`).join("")}</dl>`;
+  function person(nick) {
+    const p=persons[nick];
+    if(!p||key()!=="dmh")return;
+    show(p.nick+" · "+p.name,`<p>${x(p.job)}</p>`+facts([["Подразделение",p.team],["Город",p.city],["Статус",personStatus(p)[0]],["День рождения",fmt("2000-"+p.birthday)],["Performance Review",prLabels[prStatus(p)][0]],["Руководитель",p.team==="Разработка"&&p.nick!=="Пример-05"?"Руководитель подразделения":hub()[2]]])+
+      `<div class="actions">${btn("Личная карточка в Confluence","source","profile:"+nick)}${btn("Mattermost","source","message:"+nick)}</div>`,true);
+  }
+  function contact(nick) {
+    const who=nick||((master()?"HR-партнёр":hub()[2]));
+    show("Личные сообщения в Mattermost",facts([["Получатель",who]])+`<p>Корпоративная ссылка появится после подключения Mattermost.</p><input class="form-control" aria-label="Получатель" value="${x(who)}" readonly>`);
+  }
+  function source(id) {
+    const [kind,nick]=id.split(":");
+    if(kind==="message"){contact(nick);return;}
+    const titles={guide:"Как подготовиться к встрече",org:"Оргструктура в Miro",adaptation:"Карточка адаптации · Сотрудник 09",profile:"Личная карточка · "+(nick||""),pr:"Карточка PR 2026 · "+(nick||"")};
+    const copy={guide:"Проверьте время встречи. Заполните свою колонку в карточке PR 2026 к сроку, указанному в задачах.",org:"Подразделения и состав пилотного хаба доступны в разделе «Команда».",adaptation:"Даты замеров и задачи из оффера доступны в разделе «Адаптация»."};
+    show(titles[kind]||"Демонстрационный источник",`<p>${x(copy[kind]||"Рабочая ссылка появится после подключения Confluence.")}</p>`);
+  }
+  function eventDialog(id,card=false) {
+    const event=events().find(e=>e.id===id);
+    if(!event)return;
+    const available=state.sources[card?"cf":"cal"].enabled;
+    const actions=master()&&event.lead&&available ? card
+      ? (!event.filled?btn("Отметить колонку заполненной","fill",id,"btn primary"):"")
+      : btn("Принять","rsvp",id+"|yes","btn primary")+btn("Отклонить","rsvp",id+"|no") : "";
+    const title=card?(event.type==="adaptation"?"Карточка адаптации":"Карточка PR 2026")+" · "+event.nick:event.title;
+    show(title,`<p>${card?"Демонстрационная карточка Confluence":"Демонстрационное событие Google Календаря"}</p>`+
+      facts([["Время",when(event.at)],["Проводит",event.host],card?["Колонка руководителя",event.filled?"Заполнена":"Ожидает заполнения"]:["Ответ руководителя",responses[event.response]]])+
+      (actions?`<div class="actions">${actions}</div>`:""));
+  }
+  function openTaskSource(t) {
+    if(t.rule==="plan"){if(modal.open)modal.close();location.hash="plan";}
+    else if(t.event)eventDialog(t.event,t.rule!=="rsvp");
+  }
+  function taskDetail(t) {
+    const deadline=when(t.due), event=events().find(e=>e.id===t.event);
+    show(t.title,(t.details?`<p>${x(t.details)}</p>`:"")+facts([["Тема",topics[t.topic][0]],["Срок",deadline],...(event?[["Встреча",when(event.at)]]:[]),["Поставлена",t.author?t.author+" · "+when(t.created,MSK):"Автоматически"]])+
+      `<div class="actions">${taskSource(t)}${t.author&&master()?btn("Отметить выполненной","complete",t.id,"btn primary"):""}</div>`);
+  }
+  function settings() {
+    const sync=Object.entries(sourceNames).map(([id,title])=>`<div class="source-item"><div><b>${title}</b>${muted("Данные на "+when(state.sources[id].last,MSK))}</div><label class="checklabel"><input type="checkbox" data-sync="${id}"${checks(state.sources[id].enabled)}>Доступен</label></div>`).join("");
+    const admin=state.role==="admin"?`<details open><summary>Закрепление хабов</summary>${Object.entries(hubs).map(([id,[name]])=>`<div><label class="checklabel"><input type="checkbox" data-assigned="${id}"${checks(state.assigned[id])}>${x(name)}</label></div>`).join("")}</details>
+      <details open><summary>Правила автоматических задач</summary>${Object.entries(ruleNames).map(([id,name])=>`<div><label class="checklabel"><input type="checkbox" data-rule="${id}"${checks(state.rules[id])}>${x(name)}</label></div>`).join("")}</details>`:"";
+    const logRows=state.journal.filter(item=>item.hub===key()).slice(0,20);
+    show("Настройки демонстрации",`<p>Все карточки, поля сотрудников и показатели заполнены условными значениями. Дата и доступность источников меняются для проверки правил автоматических задач. Изменения сохраняются в текущем браузере, если он разрешает хранение данных.</p>
+    <label>Дата в демоверсии, МСК<input class="form-control" id="demo-date" type="date" min="${BASE}" max="2027-03-31" required value="${x(state.day)}"></label>
+    <div class="actions">${btn("18 декабря · сценарий замера","date","2026-12-18","quiet")}${btn("10 декабря · исходная дата","date",BASE,"quiet")}</div>
+    <div class="keyline">${sync}</div><div class="actions">${btn("Обновить срез","sync")}${!master()&&key()==="dmh"&&state.sources.cal.enabled?btn("Добавить встречу PR","new-event"):""}</div>
+    ${admin}<details><summary>Журнал действий</summary>${logRows.length?`<ul>${logRows.map(log=>`<li>${x(when(log.at,MSK)+" · "+log.by+" · "+log.what+" · "+log.title)}</li>`).join("")}</ul>`:"Записей пока нет."}</details>
+    <div class="actions">${state.role==="admin"?"":btn("Режим администратора","role","admin")}${btn("Сбросить демоверсию","reset-confirm","","quiet")}</div>`);
+  }
+  function editPlan(id) {
+    if(!hr())return;
+    const t=state.plan[key()].find(item=>item.id===id)||{};
+    show(id?"Изменить пункт плана":"Добавить пункт плана",`<form class="fields" data-form="plan" data-id="${x(id)}">
+      <label class="wide">Пункт плана<input name="title" value="${x(t.title)}" required maxlength="140"></label>
+      <label class="wide">Ответственный<input name="owner" value="${x(t.owner||hub()[2])}" required maxlength="80"></label>
+      <label>Срок<input name="day" type="date" value="${x(t.day||"2027-03-31")}" required></label><label>Статус<select name="status">${opts(planStates.map(s=>[s,s]),t.status)}</select></label>
+      <div class="wide"><label><input name="lead" type="checkbox"${checks(t.lead||!id)}> Ответственный uCEO</label></div>
+      <div class="wide form-error" role="alert"></div><button class="btn primary" type="submit">Сохранить</button></form>`);
+  }
+  function editMetrics(kind) {
+    if(!hr())return;
+    const isPulse=kind==="pulse", current=state[kind][key()];
+    const rows=isPulse?initialPulse.map((r,i)=>current[i]||[r[0],"",""]):Array.from({length:5},(_,i)=>current[i]||["","",""]);
+    show(isPulse?"Пульс хаба":"Приоритеты года",`<form class="fields" data-form="metrics" data-id="${x(kind)}">${rows.map(([t,m,n],i)=>
+      (isPulse?`<b class="wide">${x(t)}</b>`:`<label class="wide">Приоритет<input name="title${i}" value="${x(t)}" maxlength="90"></label>`)+
+      `<label>${isPulse?"Значение":"Метрика"}<input name="metric${i}" value="${x(m)}" maxlength="90"></label><label>${isPulse?"Период":"Цель"}<input name="target${i}" value="${x(n)}" maxlength="90"></label>`).join("")}
+      <button class="btn primary" type="submit">Сохранить</button></form>`);
+  }
+  function createEvent() {
+    if(master()||key()!=="dmh"||!state.sources.cal.enabled)return;
+    const names=people.filter(p=>prStatus(p)==="pending").map(p=>[p.nick,pName(p.nick)]);
+    if(!names.length){show("Встречи Performance Review","<p>Все демовстречи уже назначены.</p>");return;}
+    show("Новая встреча Performance Review",`<form class="fields" data-form="event"><label class="wide">Сотрудник<select name="nick">${opts(names)}</select></label>
+      <label class="wide">Дата и время в МСК<input name="at" type="datetime-local" required value="${add(state.day,5)}T09:00"></label>
+      <div class="wide form-error" role="alert"></div><button class="btn primary" type="submit">Добавить встречу</button></form>`);
+  }
+  function complete(id,checked) {
+    const task=tasks().find(t=>t.id===id&&t.author);
+    if(!master()||!task||!["open","done"].includes(task.status))return;
+    task.status=checked?"done":"open";log(checked?"Отмечена выполненной":"Возвращена в работу",task);update();
+  }
+  document.addEventListener("click",event=>{
+    const button=event.target.closest("[data-action]");
+    if(!button)return;
+    const {action,value}=button.dataset, findTask=()=>tasks().find(t=>t.id===value);
+    switch(action){
+      case "role":
+        if(!["manager","hr","admin"].includes(value))break;
+        if(modal.open)modal.close();state.role=value;if(master())state.hub="dmh";draft=null;showMissed=false;update();if(value==="admin")settings();break;
+      case "zone":state.zone=value;update();break;
+      case "settings":settings();break;
+      case "close":modal.close();break;
+      case "filter":topic=value;render(true);break;
+      case "contact":contact();break;
+      case "source":source(value);break;
+      case "person":person(value);break;
+      case "event":eventDialog(value);break;
+      case "card":eventDialog(value,true);break;
+      case "task":{const t=findTask();if(t)taskDetail(t);break;}
+      case "task-source":{const t=findTask();if(t)openTaskSource(t);break;}
+      case "complete":modal.close();complete(value,true);break;
+      case "edit-task":{const t=findTask();if(hr()&&t?.author)show("Изменить задачу",formTask(t));break;}
+      case "remove-task":{const t=findTask();if(hr()&&t?.author)show("Снять задачу?",`<p>${x(t.title)}</p><div class="actions">${btn("Снять задачу","remove",value,"btn primary")}${btn("Отмена","close")}</div>`);break;}
+      case "remove":{const t=findTask();if(hr()&&t?.author){t.status="removed";log("Снята задача",t);modal.close();update("Задача снята");}break;}
+      case "fill":case "rsvp":{
+        const [id,response]=value.split("|"), card=action==="fill";
+        const e=events().find(e=>e.id===id);
+        if(!master()||!e?.lead||!state.sources[card?"cf":"cal"].enabled)break;
+        state.overrides[id]={...state.overrides[id],...(card?{filled:true}:{response})};
+        state.sources[card?"cf":"cal"].last=now();update();eventDialog(id,card);break;
+      }
+      case "date":setDay(value);update();settings();break;
+      case "sync":Object.values(state.sources).forEach(s=>{if(s.enabled)s.last=now();});update();settings();break;
+      case "plan-edit":editPlan(value);break;
+      case "metrics":editMetrics(value);break;
+      case "new-event":createEvent();break;
+      case "reset-confirm":show("Сбросить демоверсию?","<p>Добавленные задачи, отметки и настройки в браузере будут удалены.</p>"+btn("Сбросить","reset","","btn primary")+" "+btn("Отмена","settings"));break;
+      case "reset":state=start();draft=null;topic="all";showDone=false;showMissed=false;modal.close();location.hash="home";sync();save();render();break;
+    }
+  });
+  document.addEventListener("change",e=>{
+    const el=e.target,d=el.dataset;
+    if(d.complete)complete(d.complete,el.checked);
+    if(el.id==="completed"){showDone=el.checked;render(true);}
+    if(el.id==="missed"){showMissed=el.checked;render(true);}
+    if(el.id==="hub-select"&&accessible().includes(el.value)){state.hub=el.value;draft=null;$("#task-create")?.reset();update();}
+    if(el.id==="demo-date"&&el.validity.valid){setDay(el.value);update();settings();}
+    if(d.sync&&Object.hasOwn(sourceNames,d.sync)){const src=state.sources[d.sync];src.enabled=el.checked;if(src.enabled)src.last=now();update();settings();}
+    if(state.role==="admin"&&d.assigned&&Object.hasOwn(hubs,d.assigned)){state.assigned[d.assigned]=el.checked;update();settings();}
+    if(state.role==="admin"&&d.rule&&Object.hasOwn(ruleNames,d.rule)){state.rules[d.rule]=el.checked;update();settings();}
+    if(hr()&&d.planStatus&&planStates.includes(el.value)){const item=state.plan[key()].find(t=>t.id===d.planStatus);if(item){item.status=el.value;update();}}
+  });
+  document.addEventListener("submit",event=>{
+    const form=event.target, type=form.dataset.form,id=form.dataset.id;
+    if(!type)return;
+    event.preventDefault();
+    const data=Object.fromEntries(new FormData(form)), problem=text=>{form.querySelector(".form-error").textContent=text;};
+    if(type==="task"&&hr()){
+      const due=Date.parse(data.due+":00+03:00"),url=data.url.trim();
+      if(!data.title.trim()||!Number.isFinite(due)||!Object.hasOwn(topics,data.topic)){problem("Заполните название, срок и тему задачи.");return;}
+      if(url&&!safe(url)){problem("Укажите ссылку, начинающуюся с https:// или http://.");return;}
+      const list=state.manual[key()], original=list.find(t=>t.id===id&&t.author&&t.status!=="removed");
+      if(id&&!original)return;
+      const fields={title:data.title.trim(),details:data.details.trim(),due,topic:data.topic,url};
+      if(original){Object.assign(original,fields);log("Изменена задача",original);}
+      else{const t={...fields,id:uid(),author:"HR-партнёр",created:now(),status:"open"};list.push(t);log("Поставлена задача",t);}
+      if(!id){form.reset();draft=null;}
+    } else if(type==="plan"&&hr()){
+      if(!data.title.trim()||!data.owner.trim()||!data.day||!planStates.includes(data.status)){problem("Заполните поля плана.");return;}
+      const item=state.plan[key()].find(t=>t.id===id), values={title:data.title.trim(),owner:data.owner.trim(),day:data.day,status:data.status,lead:Boolean(data.lead)};
+      if(item)Object.assign(item,values);else state.plan[key()].push({...values,id:uid()});
+    } else if(type==="metrics"&&hr()&&["goals","pulse"].includes(id)){
+      const pulse=id==="pulse";
+      state[id][key()]=Array.from({length:pulse?6:5},(_,i)=>[pulse?initialPulse[i][0]:data["title"+i].trim(),data["metric"+i].trim(),data["target"+i].trim()]).filter(row=>row[0]);
+    } else if(type==="event"&&!master()&&key()==="dmh"&&state.sources.cal.enabled){
+      const at=Date.parse(data.at+":00+03:00"), nick=data.nick;
+      if(!persons[nick]||prStatus(persons[nick])!=="pending"||!(at>now())){problem("Укажите сотрудника и дату в будущем.");return;}
+      state.added.push({id:"pr-"+nick,nick,at,response:"pending",lead:true,filled:false,type:"review",title:"Performance Review · "+nick,host:hub()[2]});
+      state.sources.cal.last=now();
+    } else return;
+    if(modal.open)modal.close();update("Изменения сохранены");
+  });
+  modal.addEventListener("close",()=>{if(reopen?.isConnected&&!modal.open)request(reopen);});
+  window.addEventListener("hashchange",()=>{draft=null;if(modal.open)modal.close();render();window.scrollTo(0,0);request(main);});
+  window.addEventListener("storage",e=>{
+    if(e.key!==storage||!e.newValue)return;
+    try{state={...JSON.parse(e.newValue),role:state.role,hub:state.hub,zone:state.zone};render(true);}catch{}
+  });
+  window.addEventListener("openai:set_globals", event => {
+    const next = event.detail?.globals?.widgetState?.cabinet;
+    if (hostStorage && next?.sources && next?.manual) { state = next; render(true); }
+  });
+  sync();render();
+})();
+</script>
+</body>
+</html>
